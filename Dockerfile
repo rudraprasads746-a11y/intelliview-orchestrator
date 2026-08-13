@@ -15,8 +15,7 @@ RUN apt-get update \
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir --user torch --index-url https://download.pytorch.org/whl/cpu \
-    && pip install --user -r requirements.txt
-
+    && pip install --user --retries 10 --timeout 100 -r requirements.txt
 # ---------- Final stage ----------
 FROM python:3.11-slim-bullseye AS base
 
